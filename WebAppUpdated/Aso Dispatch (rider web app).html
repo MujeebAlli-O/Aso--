@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aso Dispatch</title>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F3F1;--card:#FFFFFF;--ink:#171717;--ink2:#6E6E6A;--line:#E2E2DE;--soft:#EDEDEA;--ac:#A8742A;--acs:#F1E6D3;--g:#3D6A4F;--r:#9E3E2E;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--card:#1C1C1C;--ink:#F0F0ED;--ink2:#9C9C97;--line:#2D2D2B;--soft:#262625;--ac:#D2A055;--acs:#33291A;--g:#82BA98;--r:#E08A78}}
+:root[data-theme="dark"]{--bg:#121212;--card:#1C1C1C;--ink:#F0F0ED;--ink2:#9C9C97;--line:#2D2D2B;--soft:#262625;--ac:#D2A055;--acs:#33291A;--g:#82BA98;--r:#E08A78}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:15px;line-height:1.4}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 24px;background:var(--card);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.03em}.logo i{font-style:normal;color:var(--ac)}.logo span{font-weight:600;color:var(--ink2);font-size:14px;margin-left:8px}
+nav{display:flex;gap:22px;padding:0 24px;background:var(--card);border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{border:0;background:none;padding:13px 0;font-weight:600;color:var(--ink2);border-bottom:2px solid transparent;white-space:nowrap}.tab.on{color:var(--ink);border-color:var(--ac)}.tab b{background:var(--ac);color:#fff;border-radius:99px;padding:0 7px;font-size:11px;margin-left:6px}
+main{max-width:760px;margin:0 auto;padding:24px 24px 70px}
+h1{font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.1}h2{font-size:16px;font-weight:700;margin-bottom:10px}
+.sub{color:var(--ink2);font-size:13.5px}
+.btn{border:0;border-radius:9px;padding:11px 16px;font-weight:700;background:var(--ink);color:var(--bg);font-size:14px}.btn.ac{background:var(--ac);color:#fff}.btn.ghost{background:var(--soft);color:var(--ink)}.btn.w{width:100%}.btn:disabled{opacity:.4;cursor:not-allowed}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.row:last-child{border:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:16px 0}.stat{background:var(--card);padding:14px}.stat small{color:var(--ink2);font-size:12.5px}.stat div{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.pill{border-radius:6px;padding:2px 9px;font-size:12px;font-weight:700;background:var(--soft);white-space:nowrap}.pill.g{background:var(--g);color:var(--card)}.pill.y{background:var(--acs);color:var(--ac)}.pill.r{background:var(--r);color:var(--card)}
+input[type=text],select{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:9px;background:var(--card);margin-top:5px}
+label{display:block;font-weight:600;font-size:13px;color:var(--ink2);margin-top:12px}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink);font-weight:500}.ck input{margin-top:3px;accent-color:var(--ac)}
+.steps{display:flex;gap:4px;margin:12px 0 4px}.steps i{flex:1;height:4px;border-radius:9px;background:var(--line)}.steps i.d{background:var(--ac)}
+.sw{width:46px;height:26px;border-radius:99px;border:0;background:var(--line);position:relative;flex:none}.sw:after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:99px;background:#fff;transition:left .15s}.sw.on{background:var(--g)}.sw.on:after{left:23px}
+#toast{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:10px;font-weight:600;font-size:14px;transform:translateY(-160%);transition:transform .25s;z-index:30;max-width:320px}#toast.on{transform:none}
+@media(max-width:640px){header,main,nav{padding-left:14px;padding-right:14px}h1{font-size:24px}.btn{padding:13px 16px}}
+@media(prefers-reduced-motion:reduce){#toast,.sw:after{transition:none}}
+</style>
+</head>
+<body>
+<header id="hd"></header>
+<nav id="nv"></nav>
+<main id="app"></main>
+<div id="toast" role="status"></div>
+<script>
+const $=i=>document.getElementById(i),N=n=>'₦'+Math.round(n).toLocaleString('en-NG'),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CUT=.9,BRS=['Mazelle','Oga & Co','Kara Kicks','Lagos Lore','Zuri Atelier'],AR=['Lekki Phase 1','Victoria Island','Ikoyi','Yaba','Surulere','Ikeja GRA','Ajah'],PK=['Allen Avenue, Ikeja','Admiralty Way, Lekki','Adeola Odeku, VI','Herbert Macaulay, Yaba'];
+const TERMS=['A valid government ID is required. Motorcycle riders also need a rider’s licence.','Deliveries must be completed within the quoted window.','Handle clothing with care. Confirmed damage may be deducted from your payout.','Riders keep '+CUT*100+'% of every delivery fee.','Payouts are made every Friday to the account you provide.'];
+const OB=[['Your details',[['n','Full name'],['ph','Phone number'],['cy','City','s',['Lagos','Abuja','Port Harcourt','Awka','Ibadan']]]],['Vehicle and ID',[['vh','Vehicle','s',['Motorcycle','Bicycle','Car','Van']],['id','ID or licence number']]],['Payouts',[['bk','Bank','s',['GTBank','Access','Zenith','Wema','Kuda']],['ac','Account number (10 digits)']]],['Review and submit']];
+const mk=(i,b,f,st)=>({id:'JOB-'+i,b:BRS[b%5],pk:PK[b%4],dr:AR[i%7],km:(3+i%9)+.5,f,st});
+let D={ok:false,step:0,v:'jobs',on:true,seq:40,done:231,earn:96400,W:{n:'',ph:'',cy:'Lagos',vh:'Motorcycle',id:'',bk:'GTBank',ac:'',t:false},
+ jobs:[mk(31,0,2500,'open'),mk(32,3,1800,'open'),mk(33,2,2200,'open')],hist:[['JOB-29','Mazelle','Ikoyi',2500],['JOB-28','Oga & Co','Yaba',1800]]};
+try{Object.assign(D,JSON.parse(localStorage.getItem('aso-d')||'{}'))}catch(e){}
+const sv=()=>{try{localStorage.setItem('aso-d',JSON.stringify(D))}catch(e){}};
+let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3000)};
+const ACT=()=>D.jobs.find(j=>j.st!=='open'&&j.st!=='done'),NEXT={acc:['arr','I’ve arrived at the brand'],arr:['pick','Picked up the order'],pick:['done','Mark delivered']},LBL={acc:'Heading to brand',arr:'At the brand',pick:'On the way to customer'};
+function save(){OB[D.step][1]&&OB[D.step][1].forEach(f=>{const e=$('f_'+f[0]);if(e)D.W[f[0]]=e.value});const t=$('f_t');if(t)D.W.t=t.checked}
+function nx(d){save();const W=D.W;if(d>0){if(D.step===0&&(!W.n.trim()||W.ph.trim().length<7))return toast('Enter your name and phone number.');if(D.step===1&&!W.id.trim())return toast('Enter your ID or licence number.');if(D.step===2&&W.ac.trim().length!==10)return toast('Account number must be 10 digits.');if(D.step===3){if(!W.t)return toast('Accept the terms to submit.');D.ok=true;toast('Application sent. You can start with demo jobs now.')}}D.step+=d;sv();draw()}
+const fld=(f,v)=>f[2]==='s'?`<label>${f[1]}<select id="f_${f[0]}">${f[3].map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select></label>`:`<label>${f[1]}<input type="text" id="f_${f[0]}" value="${E(v)}"></label>`;
+const onb=()=>{const s=D.step,W=D.W;return`<div style="max-width:480px;margin:10px auto"><h1>Deliver with Aso</h1><p class="sub" style="margin-top:4px">Set up takes about two minutes.</p><div class="steps">${OB.map((_,i)=>`<i class="${i<=s?'d':''}"></i>`).join('')}</div><h2 style="margin-top:16px">${OB[s][0]}</h2>${s<3?OB[s][1].map(f=>fld(f,W[f[0]])).join(''):`<div class="card">${[['Name',W.n],['Phone',W.ph],['City',W.cy],['Vehicle',W.vh],['Payouts',W.bk+' ••'+W.ac.trim().slice(-4)]].map(r=>`<div class="row"><span class="sub">${r[0]}</span><b>${E(r[1])}</b></div>`).join('')}</div><div class="card"><h2>Rider terms</h2>${TERMS.map(t=>`<div class="row"><span>${t}</span></div>`).join('')}<label class="ck"><input type="checkbox" id="f_t" ${W.t?'checked':''}><span>I accept the rider terms.</span></label></div>`}<div style="margin-top:16px;display:flex;gap:8px">${s>0?'<button class="btn ghost" onclick="nx(-1)">Back</button>':''}<button class="btn ac" style="flex:1" onclick="nx(1)">${s===3?'Submit application':'Continue'}</button></div></div>`};
+function acc(id){if(!D.on)return toast('Go online to accept jobs.');if(ACT())return toast('Finish your current delivery first.');D.jobs.find(j=>j.id===id).st='acc';sv();draw();toast('Job accepted. Head to the brand.')}
+function adv(id){const j=D.jobs.find(x=>x.id===id),n=NEXT[j.st][0];j.st=n;if(n==='done'){D.done++;D.earn+=j.f*CUT;D.hist.unshift([j.id,j.b,j.dr,j.f]);toast('Delivered. You earned '+N(j.f*CUT)+'.')}else toast(LBL[n]);sv();draw()}
+function setv(v){D.v=v;sv();draw()}
+const stp=j=>`<div class="steps">${['acc','arr','pick','done'].map((s,i)=>`<i class="${i<=['acc','arr','pick','done'].indexOf(j.st)?'d':''}"></i>`).join('')}</div>`;
+const V={
+jobs:()=>{const a=ACT(),O=D.jobs.filter(j=>j.st==='open');return`<div class="row" style="border:0;padding:0"><div><h1>Jobs</h1><p class="sub" style="margin-top:4px">${E(D.W.n||'Samuel Eze')} · ${D.on?'Online':'Offline'}</p></div><button class="sw ${D.on?'on':''}" aria-label="Toggle online" onclick="D.on=!D.on;sv();draw();toast(D.on?'You’re online. Jobs will appear.':'You’re offline.')"></button></div>
+ ${a?`<div class="card" style="margin-top:16px;border-color:var(--ac)"><div class="row" style="border:0;padding:0"><b>${a.id} · ${a.b}</b><span class="pill y">${LBL[a.st]}</span></div>${stp(a)}<div class="sub">${a.pk} → ${a.dr} · ${a.km} km</div><div class="row"><span class="sub">You earn</span><b>${N(a.f*CUT)}</b></div><button class="btn ac w" onclick="adv('${a.id}')">${NEXT[a.st][1]}</button></div>`:''}
+ <h2 style="margin-top:20px">Open pickups (${D.on?O.length:0})</h2>${D.on?O.map(j=>`<div class="card"><div class="row" style="border:0;padding:0"><b>${j.b}</b><b>${N(j.f*CUT)}</b></div><div class="sub">${j.pk} → ${j.dr} · ${j.km} km</div><button class="btn w" style="margin-top:10px" onclick="acc('${j.id}')" ${a?'disabled':''}>Accept pickup</button></div>`).join('')||'<p class="sub">No open pickups right now. New ones appear here.</p>':'<p class="sub">You’re offline. Go online to see pickups.</p>'}`},
+earn:()=>`<h1>Earnings</h1><p class="sub" style="margin-top:4px">You keep ${CUT*100}% of each delivery fee. Paid every Friday.</p><div class="stats"><div class="stat"><small>This week</small><div>${N(D.earn)}</div></div><div class="stat"><small>Deliveries</small><div>${D.done}</div></div><div class="stat"><small>Average per trip</small><div>${N(D.earn/Math.max(1,D.done-231+14))}</div></div></div><div class="card"><h2>Recent deliveries</h2>${D.hist.slice(0,12).map(h=>`<div class="row"><span><b>${h[0]}</b> <span class="sub">${h[1]} → ${h[2]}</span></span><b>${N(h[3]*CUT)}</b></div>`).join('')}</div>`,
+me:()=>{const W=D.W;return`<h1>Profile</h1><div class="card" style="margin-top:16px">${[['Name',W.n||'Samuel Eze'],['Phone',W.ph||'0803 123 4567'],['City',W.cy],['Vehicle',W.vh],['Payouts',W.bk+' ••'+(W.ac.trim().slice(-4)||'0000')]].map(r=>`<div class="row"><span class="sub">${r[0]}</span><b>${E(r[1])}</b></div>`).join('')}</div><div class="card"><h2>Rider terms accepted</h2>${TERMS.map(t=>`<div class="row"><span>${t}</span></div>`).join('')}</div><button class="btn ghost" onclick="localStorage.removeItem('aso-d');location.reload()">Reset demo</button>`}};
+const TB=[['jobs','Jobs'],['earn','Earnings'],['me','Profile']];
+function draw(){$('hd').innerHTML=`<div class="logo">Aso<i>.</i><span>Dispatch</span></div><span class="sub">${D.ok?E(D.W.n):'Rider sign-up'}</span>`;const a=$('app');if(!D.ok){$('nv').style.display='none';a.innerHTML=onb();return}$('nv').style.display='';
+ const n=D.on?D.jobs.filter(j=>j.st==='open').length:0;$('nv').innerHTML=TB.map(t=>`<button class="tab ${t[0]===D.v?'on':''}" onclick="setv('${t[0]}')">${t[1]}${t[0]==='jobs'&&n?`<b>${n}</b>`:''}</button>`).join('');a.innerHTML=V[D.v]()}
+setInterval(()=>{if(!D.ok||!D.on)return;const O=D.jobs.filter(j=>j.st==='open');if(O.length<5){D.seq++;D.jobs.push(mk(D.seq,D.seq,[1500,1800,2200,2500][D.seq%4],'open'));D.jobs=D.jobs.filter(j=>j.st!=='done'||D.jobs.indexOf(j)>D.jobs.length-4);sv();toast('New pickup nearby.');if(D.v==='jobs'&&!document.activeElement.matches('input,select'))draw()}},25000);
+draw();
+</script>
+</body>
+</html>

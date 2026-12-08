@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aso – Shop fashion, delivered</title>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F3F1;--card:#FFFFFF;--ink:#171717;--ink2:#6E6E6A;--line:#E2E2DE;--soft:#EDEDEA;--ac:#A8742A;--acs:#F1E6D3;--g:#3D6A4F;--r:#9E3E2E;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--card:#1C1C1C;--ink:#F0F0ED;--ink2:#9C9C97;--line:#2D2D2B;--soft:#262625;--ac:#D2A055;--acs:#33291A;--g:#82BA98;--r:#E08A78}}
+:root[data-theme="dark"]{--bg:#121212;--card:#1C1C1C;--ink:#F0F0ED;--ink2:#9C9C97;--line:#2D2D2B;--soft:#262625;--ac:#D2A055;--acs:#33291A;--g:#82BA98;--r:#E08A78}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:15px;line-height:1.4}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+header{display:flex;align-items:center;gap:14px;padding:14px 24px;background:var(--card);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.03em;border:0;background:none}.logo i{font-style:normal;color:var(--ac)}
+.loc{flex:1;min-width:140px;text-align:left;border:0;background:var(--soft);border-radius:10px;padding:9px 13px;font-size:13.5px;color:var(--ink2)}.loc b{color:var(--ink)}
+.nv{border:0;background:none;font-weight:600;color:var(--ink2);padding:8px 4px}.nv.on{color:var(--ink)}
+.bag{border:0;background:var(--ink);color:var(--bg);border-radius:10px;padding:9px 15px;font-weight:700}
+main{max-width:1000px;margin:0 auto;padding:24px 24px 70px}
+h1{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.1}h2{font-size:16px;font-weight:700;margin-bottom:10px}
+.sub{color:var(--ink2);font-size:13.5px}
+.btn{border:0;border-radius:9px;padding:10px 16px;font-weight:700;background:var(--ink);color:var(--bg);font-size:14px}.btn.ac{background:var(--ac);color:#fff}.btn.ghost{background:var(--soft);color:var(--ink)}.btn.no{background:none;border:1.5px solid var(--r);color:var(--r)}.btn.s{padding:6px 11px;font-size:13px}.btn.w{width:100%}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.row:last-child{border:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.chip{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:7px 14px;font-weight:600;font-size:13.5px}.chip.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:14px}
+.bc{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-align:left;padding:0;display:block;width:100%}
+.pic{aspect-ratio:16/8;background:var(--soft);display:grid;place-items:center;font-size:46px;font-weight:800;color:var(--ink2)}.bc div.i{padding:12px 14px}
+.pill{border-radius:6px;padding:2px 9px;font-size:12px;font-weight:700;background:var(--soft);white-space:nowrap}.pill.g{background:var(--g);color:var(--card)}.pill.y{background:var(--acs);color:var(--ac)}.pill.r{background:var(--r);color:var(--card)}
+input[type=text],select{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:9px;background:var(--card);margin-top:5px}
+label{display:block;font-weight:600;font-size:13px;color:var(--ink2);margin-top:12px}
+.tl{list-style:none;padding:0;margin:14px 0}.tl li{display:flex;gap:12px;padding:9px 0;color:var(--ink2);position:relative}.tl li:before{content:'';width:14px;height:14px;border-radius:99px;border:2px solid var(--line);background:var(--card);margin-top:3px;flex:none}.tl li.d{color:var(--ink)}.tl li.d:before{background:var(--ac);border-color:var(--ac)}.tl li.c{font-weight:700}
+#toast{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:10px;font-weight:600;font-size:14px;transform:translateY(-160%);transition:transform .25s;z-index:30;max-width:320px}#toast.on{transform:none}
+@media(max-width:640px){header,main{padding-left:14px;padding-right:14px}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<header id="hd"></header>
+<main id="app"></main>
+<div id="toast" role="status"></div>
+<script>
+const $=i=>document.getElementById(i),N=n=>'₦'+Math.round(n).toLocaleString('en-NG'),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CATS=['All','Women’s wear','Men’s wear','Native wear','Streetwear','Shoes'],SZ=['S','M','L','XL'],CS=[['Indigo','Sand'],['Orange','Teal'],['Black','Cream'],['Olive','Navy']],DL=[['Express · under 45 min',1000],['Standard · 60–90 min',0],['Same day',500],['Next day',0],['Two days',0]],PAY=['Card','Bank transfer','Pay on delivery'],STEPS=['Order sent','Brand accepted','Packing','Rider on the way','Delivered'];
+const B=[['Mazelle','Women’s wear',4.8,'25–35 min',1500,[['Adire Wrap Dress',28000],['Ankara Co-ord Set',36500],['Linen Midi Skirt',19000]]],['Oga & Co','Men’s wear',4.7,'30–40 min',1800,[['Everyday Chinos',22000],['Agbada Lite Set',62000],['Oxford Shirt',16500]]],['Kara Kicks','Shoes',4.6,'35–45 min',2000,[['Leather Slides',18500],['Suede Loafers',34000],['Canvas Sneakers',27000]]],['Lagos Lore','Streetwear',4.9,'30–40 min',1500,[['Boxy Bomber Jacket',45000],['Graphic Tee',12000],['Cargo Shorts',21000]]],['Zuri Atelier','Native wear',4.8,'40–50 min',2200,[['Senator Set',58000],['Kaftan',32000],['Ankara Shirt',24000]]]].map((b,i)=>({i,n:b[0],cat:b[1],r:b[2],eta:b[3],fee:b[4],it:b[5]}));
+let S={u:'',cart:[],orders:[],addr:'12 Admiralty Way, Lekki',v:'home',b:0,o:'',q:'',cat:'All',pay:0,dl:1,nt:''},gs=0,gp='',tt;
+try{Object.assign(S,JSON.parse(localStorage.getItem('aso-c')||'{}'))}catch(e){}
+const sv=()=>{try{localStorage.setItem('aso-c',JSON.stringify(S))}catch(e){}};
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3000)};
+const sum=(a,f)=>a.reduce((x,y)=>x+f(y),0),tot=()=>sum(S.cart,c=>c.q*B[c.b].it[c.p][1]),cc=()=>sum(S.cart,c=>c.q);
+function ck(k,v){const a=$('ad'),n=$('nt');if(a)S.addr=a.value;if(n)S.nt=n.value;S[k]=v;draw()}
+function go(v,x){S.v=v;if(v==='brand')S.b=x;if(v==='track')S.o=x;sv();draw();scrollTo(0,0)}
+function add(bi,pi){const s=$('z'+pi).value,cl=$('k'+pi).value;if(S.cart.length&&S.cart[0].b!==bi){S.cart=[];toast('Your bag now holds items from '+B[bi].n+' only.')}else toast(B[bi].it[pi][0]+' added');const f=S.cart.find(c=>c.p===pi&&c.s===s&&c.c===cl&&c.b===bi);f?f.q++:S.cart.push({b:bi,p:pi,s,c:cl,q:1});sv();draw()}
+function qty(i,d){S.cart[i].q+=d;if(S.cart[i].q<1)S.cart.splice(i,1);sv();draw()}
+function place(){const a=$('ad').value.trim();if(!a){$('ad').focus();return}S.addr=a;const b=S.cart[0].b,o={id:'ASO-'+Date.now().toString().slice(-5),b,it:S.cart.map(c=>[B[b].it[c.p][0]+' ('+(c.c?c.c+', ':'')+c.s+')',c.q,B[b].it[c.p][1]]),t:tot(),f:B[b].fee+DL[S.dl][1],pay:PAY[S.pay],d:DL[S.dl][0],nt:$('nt').value.trim(),st:0};S.nt='';S.orders.unshift(o);S.cart=[];toast('Order placed. '+B[b].n+' will confirm shortly.');go('track',o.id)}
+function cancel(id){S.orders.find(o=>o.id===id).st=-1;toast('Order cancelled. Your refund is on its way.');sv();draw()}
+function brs(){const q=S.q.toLowerCase(),L=B.filter(b=>(S.cat==='All'||b.cat===S.cat)&&(b.n+b.cat).toLowerCase().includes(q));return L.map(b=>`<button class="bc" onclick="go('brand',${b.i})"><div class="pic">${b.n[0]}</div><div class="i"><b>${b.n}</b><div class="sub">${b.cat} · ★ ${b.r}</div><div class="sub">${b.eta} · ${N(b.fee)} delivery</div></div></button>`).join('')||'<p class="sub">No brands match that search.</p>'}
+function filt(v){S.q=v;$('bg').innerHTML=brs()}
+const gate=()=>`<div style="max-width:420px;margin:30px auto"><div class="logo" style="margin-bottom:18px">Aso<i>.</i></div>${gs===0?`<h1>Fashion, delivered in hours.</h1><p class="sub" style="margin-top:6px">Create an account to shop Nigerian brands.</p><label>Full name<input type="text" id="gn" placeholder="Ada Okafor"></label><label>Phone number<input type="text" id="gp" placeholder="0803 123 4567"></label><p class="sub" style="margin-top:10px">We’ll text a 4-digit code to confirm it’s you.</p><div style="margin-top:14px"><button class="btn ac w" onclick="gnext()">Send code</button></div>`:`<h1>Enter your code</h1><p class="sub" style="margin-top:6px">Sent to ${E(gp)}. Demo: any 4 digits work.</p><label>4-digit code<input type="text" id="go" maxlength="4" inputmode="numeric" placeholder="1234"></label><div style="margin-top:14px;display:flex;gap:8px"><button class="btn ghost" onclick="gs=0;S.u='';draw()">Back</button><button class="btn ac" style="flex:1" onclick="gver()">Verify</button></div>`}</div>`;
+function gnext(){const n=$('gn').value.trim(),p=$('gp').value.trim();if(!n||p.length<7){toast('Enter your name and phone number.');return}S.u=n;gp=p;gs=1;draw()}
+function gver(){if($('go').value.trim().length!==4){toast('Enter 4 digits.');return}gs=2;sv();draw();toast('Welcome, '+S.u.split(' ')[0]+'.')}
+const V={
+home:()=>`<h1>Hi ${E(S.u.split(' ')[0])}, what are you wearing today?</h1><p class="sub" style="margin-top:6px">Brands delivering to ${E(S.addr)}.</p><input type="text" id="sq" placeholder="Search brands or categories" value="${E(S.q)}" oninput="filt(this.value)" style="margin-top:16px"><div class="chips">${CATS.map(c=>`<button class="chip ${c===S.cat?'sel':''}" onclick="S.cat='${c}';draw()">${c}</button>`).join('')}</div><div class="grid" id="bg">${brs()}</div>`,
+brand:()=>{const b=B[S.b];return`<button class="nv" onclick="go('home')">← All brands</button><div class="card" style="margin-top:8px"><h1>${b.n}</h1><p class="sub" style="margin-top:6px">${b.cat} · ★ ${b.r} · ${b.eta} · ${N(b.fee)} delivery</p></div>${b.it.map((p,i)=>`<div class="card"><div class="row" style="padding:0;border:0"><span><b>${p[0]}</b><br><span class="sub">${N(p[1])}</span></span><span style="display:flex;gap:8px;align-items:center"><select id="k${i}" aria-label="Colour" style="width:auto;margin:0">${CS[(b.i*3+i)%4].map(c=>`<option>${c}</option>`).join('')}</select><select id="z${i}" aria-label="Size" style="width:auto;margin:0">${SZ.map(s=>`<option>${s}</option>`).join('')}</select><button class="btn s" onclick="add(${b.i},${i})">Add</button></span></div></div>`).join('')}`},
+cart:()=>{if(!S.cart.length)return`<h1>Your bag</h1><p class="sub" style="margin:10px 0 14px">Your bag is empty.</p><button class="btn" onclick="go('home')">Browse brands</button>`;const b=B[S.cart[0].b],fee=b.fee+DL[S.dl][1],sub=tot();return`<h1>Your bag</h1><p class="sub" style="margin-top:4px">From ${b.n}</p><div class="card" style="margin-top:14px">${S.cart.map((c,i)=>`<div class="row"><span><b>${b.it[c.p][0]}</b> <span class="sub">${c.c||''} · ${c.s}</span></span><span style="display:flex;gap:10px;align-items:center"><button class="btn ghost s" onclick="qty(${i},-1)" aria-label="Fewer">−</button>${c.q}<button class="btn ghost s" onclick="qty(${i},1)" aria-label="More">+</button><b style="min-width:90px;text-align:right">${N(c.q*b.it[c.p][1])}</b></span></div>`).join('')}</div>
+ <div class="card"><h2>Delivery address</h2><input type="text" id="ad" value="${E(S.addr)}"><h2 style="margin-top:16px">Delivery speed</h2><div class="chips">${DL.map((d,i)=>`<button class="chip ${i===S.dl?'sel':''}" onclick="ck('dl',${i})">${d[0]}${d[1]?' · +'+N(d[1]):''}</button>`).join('')}</div><p class="sub">Clothes sometimes need adjusting before they leave the brand. Choose Next day or Two days if you want the item altered first.</p><label>Adjustment request (optional)<input type="text" id="nt" placeholder="e.g. Shorten the hem by 2 inches" value="${E(S.nt)}"></label><h2 style="margin-top:10px">Payment</h2><div class="chips">${PAY.map((p,i)=>`<button class="chip ${i===S.pay?'sel':''}" onclick="ck('pay',${i})">${p}</button>`).join('')}</div></div>
+ <div class="card"><div class="row"><span>Items</span><span>${N(sub)}</span></div><div class="row"><span>Delivery</span><span>${N(fee)}</span></div><div class="row"><b>Total</b><b>${N(sub+fee)}</b></div><button class="btn ac w" style="margin-top:8px" onclick="place()">${S.pay===2?'Place order':'Pay '+N(sub+fee)}</button></div>`},
+orders:()=>`<h1>My orders</h1><div style="margin-top:16px">${S.orders.map(o=>`<button class="bc" style="margin-bottom:12px" onclick="go('track','${o.id}')"><div class="i"><div class="row" style="border:0;padding:0"><b>${o.id} · ${B[o.b].n}</b>${pl(o)}</div><div class="sub">${o.it.map(i=>i[1]+'× '+i[0]).join(', ')}</div></div></button>`).join('')||'<p class="sub">No orders yet.</p>'}</div>`,
+track:()=>{const o=S.orders.find(x=>x.id===S.o)||S.orders[0];if(!o)return V.orders();return`<button class="nv" onclick="go('orders')">← My orders</button><div class="card" style="margin-top:8px"><div class="row" style="border:0;padding:0"><h1 style="font-size:24px">${o.id}</h1>${pl(o)}</div><p class="sub" style="margin-top:4px">${B[o.b].n} · ${o.pay}${o.d?' · '+o.d:''}</p>${o.nt?`<p class="sub">Adjustment: ${E(o.nt)}</p>`:''}${o.st<0?'<p style="margin-top:14px">This order was cancelled and refunded.</p>':`<ul class="tl">${SA(o).map((s,i)=>`<li class="${i<=o.st?'d':''} ${i===o.st?'c':''}">${s}</li>`).join('')}</ul>`}${o.it.map(i=>`<div class="row"><span>${i[1]}× ${i[0]}</span><span>${N(i[1]*i[2])}</span></div>`).join('')}<div class="row"><span>Delivery</span><span>${N(o.f)}</span></div><div class="row"><b>Total</b><b>${N(o.t+o.f)}</b></div>${o.st===0?`<button class="btn no w" style="margin-top:10px" onclick="cancel('${o.id}')">Cancel order</button>`:''}</div>`}};
+const SA=o=>o.nt?STEPS.map((s,i)=>i===2?'Adjusting and packing':s):STEPS;
+const pl=o=>o.st<0?'<span class="pill r">Cancelled</span>':o.st===4?'<span class="pill g">Delivered</span>':'<span class="pill y">'+SA(o)[o.st]+'</span>';
+function draw(){const a=$('app'),h=$('hd');if(!S.u||gs===1){h.style.display='none';a.innerHTML=gate();return}h.style.display='';
+ h.innerHTML=`<button class="logo" onclick="go('home')">Aso<i>.</i></button><button class="loc" onclick="go('cart')">Deliver to <b>${E(S.addr)}</b></button><button class="nv ${S.v==='orders'||S.v==='track'?'on':''}" onclick="go('orders')">Orders</button><button class="bag" onclick="go('cart')">Bag · ${cc()}</button>`;a.innerHTML=V[S.v]()}
+setInterval(()=>{let c=0;S.orders.forEach(o=>{if(o.st>=0&&o.st<4){o.st++;c=1}});if(c){sv();if(S.v==='track'||S.v==='orders')draw()}},8000);
+if(S.u)gs=2;draw();
+</script>
+</body>
+</html>
